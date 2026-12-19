@@ -1,6 +1,7 @@
 # Can I leave my coding agent running when my phone goes offline?
 
 [Русский](README.md) · [JetVPS for development](https://jetvps.cloud/en/ai/vibecoding/)
+[Build your tmux commands](https://jetvps-cloud.github.io/mobile-vibe-coding/#en) · [Full guide in Russian](https://jetvps.cloud/blog/codex-s-telefona/)
 
 Test your Linux host with a simple timer before you start Codex CLI, Claude Code or OpenCode. This works on any provider. You need shell access and tmux. No API credentials, model calls or JetVPS account are required.
 
