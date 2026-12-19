@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Выберите Codex CLI, Claude Code или OpenCode. Соберите команды tmux для запуска на Linux и возврата в рабочий терминал с телефона через SSH.">
+<title>Вайбкодинг с телефона — команды SSH и tmux · JetVPS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f4f6ff;background:radial-gradient(ellipse at 87% 2%,#21284c 0,transparent 46%),#0c0e16;font:17px/1.53 system-ui,sans-serif;min-height:100vh}
+main{width:min(100% - 36px,960px);margin:auto}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:88px}a{color:#bdc8ff;text-underline-offset:4px}header a{color:white;text-decoration:none;font-weight:770;letter-spacing:-.7px;font-size:21px}
+h1{font-size:clamp(35px,6.6vw,67px);line-height:1.04;letter-spacing:-.054em;margin:28px 0 18px;font-weight:760}h1 span,b{color:#9ba9ff}
+p{margin:0 0 18px;color:#c0c6d9}section,aside{border:1px solid #2d3349;background:#151927;border-radius:22px;padding:clamp(16px,3vw,26px)}
+section{margin-top:20px}aside{background:#10131f}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin:30px 0 18px}
+label{display:block;font-weight:600;margin-bottom:8px}label:nth-of-type(2){margin-top:22px}
+select,input,button{font:inherit;border:1px solid #3d465e;border-radius:12px;color:white;background:#20263a;padding:12px}
+select,input{width:100%;background:#0d101c}button{cursor:pointer;min-height:44px;font-weight:650;font-size:14px}button:hover{background:#3e4c85}
+:focus-visible{outline:3px solid #b1bdff;outline-offset:3px}input:invalid{border-color:#ff8e9a}
+small{font-size:14px;line-height:1.45;color:#b1b8cf;display:block;margin:7px 0 0}
+#feedback{color:#ffabb5}section,aside,.grid>*{min-width:0}section:first-child{margin:0}
+.line{background:#070910;border:1px solid #303750;border-radius:14px;padding:10px 10px 10px 16px}
+code{font:15px/1.45 ui-monospace,monospace;color:#8ce5c0;overflow-wrap:anywhere;white-space:pre-wrap;flex:1}
+.line button{background:#4454cc}.line button:hover{background:#5264e5}button:disabled{opacity:.5;cursor:default}
+strong{font-size:14px;color:#c2c9e6}aside p{font-size:16px;margin:8px 0 18px}
+#return{margin-top:15px}#return code{font-size:18px}nav{justify-content:flex-start;gap:22px;margin-top:27px}
+footer{padding:22px 0 32px;border-top:1px solid #2d3349;margin-top:28px;font-size:14px;color:#acb2c7}
+@media(max-width:740px){.grid{grid-template-columns:1fr}header{height:66px}h1{margin-top:14px}.line{align-items:flex-start;flex-direction:column}.line button{width:100%}nav{gap:12px}}
+</style>
+<main>
+<header><a href="https://jetvps.cloud/ai/vibecoding/" id="home">jetvps.cloud</a><button type="button" id="lang" lang="en">English</button></header>
+<h1><span id="heading">Вайбкодинг</span><br><span id="title" style="color:white">с телефона</span></h1>
+<p id="lead">Соберите команды для терминала. Запустите агента на Linux и вернитесь к работе через SSH с iPhone или Android.</p>
+<div class="grid">
+<div>
+<section>
+<label for="agent" id="choose">Какого агента запускаем?</label>
+<select id="agent"><option value="codex">Codex CLI</option><option value="claude">Claude Code</option><option value="opencode">OpenCode</option></select>
+<label for="session" id="name">Имя сессии tmux</label>
+<input id="session" value="work" maxlength="24" pattern="[A-Za-z][A-Za-z0-9_\-]{0,23}" required autocomplete="off" spellcheck="false">
+<small id="hint">Начните с латинской буквы. Можно добавить цифры, дефис или подчёркивание.</small>
+<small id="feedback" role="alert"></small>
+</section>
+<section>
+<h2 id="back">Возврат с телефона</h2>
+<p id="signin">Войдите по SSH на ту же машину под тем же пользователем. Выполните в обычной оболочке.</p>
+<div class="line" id="return"><code id="attach">tmux attach-session -t work</code><button data-copy="attach">Копировать</button></div>
+<small id="lost">Если сессия пропала, проверьте hostname, whoami, uptime и tmux ls. Перезагрузка завершает сессию.</small>
+</section>
+</div>
+<aside>
+<h2 id="start">Первый запуск на сервере</h2>
+<strong id="s1">01 · Откройте проект</strong>
+<p id="p1">Проверьте папку и состояние Git. Нужны tmux и уже настроенный агент.</p>
+<div class="line"><code id="check">pwd &amp;&amp; git status --short</code><button data-copy="check">Копировать</button></div>
+<p></p><strong id="s2">02 · Создайте сессию</strong>
+<p id="p2">Выполните один раз до запуска агента. Если сессия уже есть, перейдите к возврату.</p>
+<div class="line"><code id="create">tmux new-session -s work</code><button data-copy="create">Копировать</button></div>
+<p></p><strong id="s3">03 · Внутри tmux запустите агента</strong>
+<div class="line" style="margin-top:12px"><code id="cli">codex</code><button data-copy="cli">Копировать</button></div>
+<p></p><strong id="s4">04 · Отключитесь</strong>
+<p id="p4">Нажмите Ctrl+B, отпустите, затем D. Проверьте tmux ls. Когда увидите сессию в списке, можно выйти из SSH.</p>
+</aside>
+</div>
+<small id="local">Команды собираются в браузере. Страница ничего не запускает на сервере и не запрашивает ключи или пароли.</small>
+<nav><a id="guide" href="https://jetvps.cloud/blog/codex-s-telefona/">Пошаговое руководство ↗</a><a href="https://github.com/jetvps-cloud/mobile-vibe-coding" id="test">Тест обрыва SSH ↗</a></nav>
+<footer><span>JetVPS · SSH &amp; tmux</span><a id="plans" href="https://jetvps.cloud/ai/vibecoding/#workloads">Сравнить VPS для разработки ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const english={lang:"Русский",heading:"Coding agents",title:"on your phone",lead:"Build your terminal commands. Start an agent on Linux and reconnect via SSH from iPhone or Android.",choose:"Choose a coding agent",name:"tmux session name",hint:"Start with a letter (A–Z). Digits, hyphens and underscores are also allowed.",back:"Return from your phone",signin:"Connect to the same host as the same user over SSH. Run this in the regular shell.",lost:"Session missing? Check hostname, whoami, uptime and tmux ls. Rebooting ends your session.",start:"First run on the server",s1:"01 · Open your project",p1:"Check the directory and Git status. Install tmux and configure your agent first.",s2:"02 · Create a session",p2:"Run this once before starting the agent. If the session exists, use the return command.",s3:"03 · Run the agent inside tmux",s4:"04 · Detach",p4:"Press Ctrl+B, release, then press D. Run tmux ls. Once your session is listed you can leave SSH.",local:"Your browser builds the commands locally. This page never runs them or asks for credentials.",guide:"Step-by-step guide (RU) ↗",test:"Test an SSH disconnect ↗",plans:"Compare development VPS plans ↗"}
+const ru=Object.fromEntries(Object.keys(english).map(id=>[id,el(id).textContent]))
+const buttons=[...document.querySelectorAll('[data-copy]')]
+let en=false
+function refresh(){
+ const input=el('session'), ok=input.validity.valid, name=input.value
+ el('feedback').textContent=ok?'':en?'Use 1–24 valid characters.':'Введите от 1 до 24 допустимых символов.'
+ el('create').textContent=ok?'tmux new-session -s '+name:'—'
+ el('attach').textContent=ok?'tmux attach-session -t '+name:'—'
+ el('cli').textContent=el('agent').value
+ buttons.forEach(b=>{b.textContent=en?'Copy':'Копировать'; b.disabled=!ok && ['create','attach'].includes(b.dataset.copy)})
+}
+function language(){
+ en=location.hash==='#en'
+ document.documentElement.lang=en?'en':'ru'
+ el('lang').lang=en?'ru':'en'
+ for(const [id,value] of Object.entries(en?english:ru)) el(id).textContent=value
+ const url='https://jetvps.cloud/'+(en?'en/':'')+'ai/vibecoding/'
+ el('home').href=url;el('plans').href=url+'#workloads'
+ el('test').href='https://github.com/jetvps-cloud/mobile-vibe-coding'+(en?'/blob/main/README.en.md':'')
+ refresh()
+}
+el('lang').onclick=()=>{location.hash=en?'ru':'en'}
+window.onhashchange=language
+el('session').oninput=refresh;el('agent').onchange=refresh
+buttons.forEach(b=>b.onclick=async()=>{
+ const code=el(b.dataset.copy)
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent=en?'Copied':'Скопировано'}
+ catch{const range=document.createRange();range.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(range);b.textContent=en?'Selected':'Выделено'}
+})
+language()
+</script>
+</html>
