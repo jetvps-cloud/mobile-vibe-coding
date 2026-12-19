@@ -1,6 +1,7 @@
 # Вайбкодинг с телефона через SSH и tmux
 
 [English](README.en.md) · [Серверы JetVPS для разработки](https://jetvps.cloud/ai/vibecoding/)
+[Собрать команды для телефона](https://jetvps-cloud.github.io/mobile-vibe-coding/) · [Статья о Codex, Claude Code и OpenCode с телефона](https://jetvps.cloud/blog/codex-s-telefona/)
 
 Что будет с задачей, если свернуть SSH на смартфоне и уйти из Wi-Fi? Проверьте это на своём сервере до запуска Codex CLI, Claude Code или OpenCode. Вместо платного вызова модели здесь работает счётчик. Для теста подойдёт любой Linux с tmux и POSIX shell. Регистрация в JetVPS не нужна.
 
